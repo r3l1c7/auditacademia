@@ -1,0 +1,94 @@
+=== 0. SOURCE FILE SHA-256 VERIFICATION ===
+  OK PMC12221974.1.pdf: a0eb78c4823c9357a60af8719f7a2616f7fb3b0ffabe51300dff3ab385344caf
+  OK 41586_2025_9025_MOESM1_ESM.pdf: 124754a59fedf9eff0b3ef52318c46bd94bd2b9bd3ab75aefad38dcb9b9cb6d2
+  OK 41586_2025_9025_MOESM2_ESM.pdf: 2c1d1c7258bbbc662bbf8eaed46c987cadced8c55e41623bd810de0c2381bf00
+  OK 41586_2025_9025_MOESM3_ESM.xlsx: b56bb4a30669ae5f9bb5408d05de06d2a8035263de0de974d3a11dca4dd53bfa
+  OK PMC12221974.1.xml: 4e47348cbe7f81f28081a9540900ce787b86705a461bf5ebf1dd24067ddb549b
+  OK PMC11875255.1.xml: 41b82530a017cb28e1a53160e57d2acd6db108b869105db010a6e8fff1448409
+
+=== 1. SUPPLEMENTARY WORKBOOK (MOESM3) REBUILD ===
+  Table 1 totals verified: all=981, MSS=802, MSI=153, other=26
+  Sex: Female=448, Male=533
+  Subsites: Prox=320, Dist=333, Rect=326, Unspec=2
+  Table 27: Included=981, Excluded=996; Median age=66 vs 64; Unknown stage=224 vs 431
+  High-prev (>70%) T11 SBS1  : n=802, pos=800 (0.9975), median=2137.5, >med=401, ==med=0
+  High-prev (>70%) T11 SBS5  : n=802, pos=717 (0.8940), median=2175.5, >med=401, ==med=0
+  High-prev (>70%) T11 SBS18 : n=802, pos=794 (0.9900), median=2155.5, >med=401, ==med=0
+  High-prev (>70%) T12 ID1   : n=802, pos=795 (0.9913), median=587.0, >med=399, ==med=4
+  High-prev (>70%) T12 ID2   : n=802, pos=802 (1.0000), median=346.5, >med=401, ==med=0
+  High-prev (>70%) T12 ID14  : n=802, pos=704 (0.8778), median=114.0, >med=396, ==med=6
+  High-prev (>70%) T14 CN2   : n=774, pos=543 (0.7016), median=28.0, >med=386, ==med=6
+  High-prevalence (>70%) MSS signatures (7): ['SBS1', 'SBS5', 'SBS18', 'ID1', 'ID2', 'ID14', 'CN2']
+  SBS88 x ID18 MSS join: [[93, 16], [60, 633]], union=169, Fisher P=7.354799e-63
+  BH q-values verified: 3912 rows across 22 tables, max abs err=3.553e-15
+  Table 17 significant rows (q<0.05): [('SBS1', 8.3629, 0.01482), ('SBS88', 7.7394, 0.04775), ('SBS_H', 18.6184, 0.01481), ('ID18', 1.8776, 0.01273), ('CN_F', -0.2319, 0.04924)]
+  Table 17 significant rows with 0 < beta < 1: []
+  Table 20 (n=57): nominal<0.05=20, BH_by_type<0.05=12, BH_pooled<0.05=8
+  SBS88 : T19 OR=0.399849 (1/OR=2.5009), p=0.0009225, q=0.005842 | T20 p=0.0001349, q_type=0.0008545, q_pool=0.001538 | 25/97 vs 84/705: PR=2.1631 (95%CI 1.46-3.20), crudeOR=2.5670
+  ID18  : T19 OR=0.252117 (1/OR=3.9664), p=4.399e-08, q=3.657e-07 | T20 p=2e-07, q_type=1.231e-06, q_pool=4.254e-06 | 40/97 vs 113/705: PR=2.5728 (95%CI 1.92-3.44), crudeOR=3.6764
+  ID14  : T19 OR=0.558097 (1/OR=1.7918), p=0.01175, q=0.02585 | T20 p=0.01218, q_type=0.02681, q_pool=0.06211 | 94/97 vs 610/705: PR=1.1200 (95%CI 1.07-1.17), crudeOR=4.8798
+  SBS89 : T19 OR=0.259259 (1/OR=3.8571), p=0.07825, q=0.1284 | T20 p=0.04719, q_type=0.09962, q_pool=0.1378 | 3/97 vs 6/705: PR=3.6340 (95%CI 0.92-14.30), crudeOR=3.7181
+  ID2   : T19 OR=1.717849 (1/OR=0.5821), p=0.02506, q=0.04387 | T20 p=0.04836, q_type=0.08866, q_pool=0.1378
+  SBS_M : T19 OR=0.383421 (1/OR=2.6081), p=0.004172, q=0.01981 | T20 p=0.003026, q_type=0.01438, q_pool=0.02156 | 16/97 vs 55/705: PR=2.1143 (95%CI 1.26-3.54), crudeOR=2.3345
+  MSI/MSS ID2 : mean_ratio=230.9856, median_ratio=273.6768 (94829.0/346.5), MWU p=9.8655e-86
+  MSI/MSS ID1 : mean_ratio=34.3888, median_ratio=33.5026 (19666.0/587.0), MWU p=9.8679e-86
+  MSI/MSS SBS1: mean_ratio=3.7721, median_ratio=3.1453 (6723.0/2137.5), MWU p=2.0656e-09
+  MSI/MSS SBS5: mean_ratio=4.8757, median_ratio=0.0000 (0.0/2175.5), MWU p=2.0506e-04
+  Hotspots T23: n=38, min=11, count_eq_10=0
+  Hotspots T50: n=14, min=11, count_eq_10=0
+  Hotspots T54: n=14, min=4, count_eq_10=0
+  T54 BRAF_c.1799T>A q: orig=0.041867, +3x1=0.050838, +1x0.001=0.022429
+  Driver tables: T21(MSS)=46 genes, T42(MSI)=31 genes
+  T28 ddPCR={'MSI': 130, 'no': 18, 'MSS': 1, 'Japan': 4}, T4 CHORD={'HR_proficient': 817, 'cannot_be_determined': 157, 'HR_deficient': 7}, T55 germline=127 rows in 41 genes
+  Fig 5e-f fractions: APC IDs=21/83 (0.2530), APC all=35/226 (0.1549), all drivers=62/743 (0.0834)
+
+=== 2. PDF VECTOR AUDIT (FIG 3d, 3e, 4c, 4a, 2e-f, 5a) ===
+  Fig 3d: n=(169,633), max_err=0.00178 yr, medians=(62.0,67.0)
+  Fig 3e: n=[17, 172, 61, 237, 91, 224], max_err=0.00111 yr, exact multiset match=True
+    Proximal: mean_diff=-3.774 yr, unadjusted MWU p=0.149364
+    Distal  : mean_diff=-8.790 yr, unadjusted MWU p=1.02721e-05
+    Rectum  : mean_diff=-3.569 yr, unadjusted MWU p=0.0448632
+  Fig 4c: n=[549, 82, 148, 21], max_err=0.00112 yr, missing_from_neg={71: 1, 85: 1}, pks Fisher p=0.8978, <40 pks+=0/14 gen+ (1/27 all)
+  Combined <40 vs >=70: 14/27 (51.85%) vs 45/290 (15.52%) -> PR=3.3416 (95%CI 2.13-5.25), abs_gap=36.33pp, Fisher p=4.1985e-05
+  Combined <40 vs >70 : 14/27 (51.85%) vs 43/261 (16.48%) -> PR=3.1473 (95%CI 2.00-4.96), abs_gap=35.38pp, Fisher p=8.4641e-05
+  Combined <50 vs >=50: 43/97 (44.33%) vs 126/705 (17.87%) -> PR=2.4804 (95%CI 1.89-3.26), abs_gap=26.46pp, Fisher p=3.5537e-08
+  Combined <50 vs >50 : 43/97 (44.33%) vs 122/692 (17.63%) -> PR=2.5144 (95%CI 1.91-3.31), abs_gap=26.70pp, Fisher p=3.0332e-08
+  Boundary ages: age 70 has 2/29; age 50 has 4/13
+  <40 vs 70+ SBS88 : (9/27)/(29/290) = 3.3333
+  <40 vs 70+ ID18  : (13/27)/(39/290) = 3.5802
+  <40 vs 70+ either: (14/27)/(45/290) = 3.3416
+  <40 vs 70+ both  : (8/27)/(23/290) = 3.7359
+  Fig 4a SBS88: n=89, <1=65, >1=24, median=0.93059, sign p=1.6114e-05
+  Fig 4a ID18 : n=88, <1=68, >1=20, median=0.91736, sign p=2.7703e-07
+  Fig 2 CRC    SBS88: slope=7.3602, p=0.0058172, LOO p<0.05=11/11
+  Fig 2 CRC    ID18 : slope=1.7582, p=0.0010827, LOO p<0.05=11/11
+  Fig 2 Colon  SBS88: slope=2.2873, p=0.66197, LOO p<0.05=0/11
+  Fig 2 Colon  ID18 : slope=0.8225, p=0.42078, LOO p<0.05=0/11
+  Fig 2 Rectum SBS88: slope=13.9170, p=0.091832, LOO p<0.05=2/11
+  Fig 2 Rectum ID18 : slope=4.9135, p=0.0088214, LOO p<0.05=11/11
+  Fig 2e-f cross-panel site split: colon=487, rectum=315
+  Fig 5a check: caption says '48 detected driver genes' while Table 21 & Fig 5a have 46 genes; prose typo 'TCFL2' found=True
+
+=== 3. STATIC AUDIT OF ALL 54 MUTOGRAPHS_CRC SCRIPTS (NO EXECUTION) ===
+  Total R/Python scripts scanned: 54
+  Strict '> threshold_rec_muts' (10) scripts (7): [('5c_Volcano_age_eo_Drivers.R', 38), ('5d_Drivers_Prev_age_group.R', 26), ('ST24-25_MSS_Drivers_Country.R', 41), ('ST47-48_MSI_Drivers_Country.R', 41), ('ST49-50_MSI_Drivers_age_eo.R', 41), ('ST51-52_MSI_Drivers_Country_No_Lynch.R', 42), ('ST53-54_MSI_Drivers_age_eo_No_Lynch.R', 42)]
+  SF7a (SF7a_ancestry_PCs_Fig1d.R): expected=PCs, actual=PCs, match=True
+  SF7b (SF7b_ancestry_PCs_Fig3a.R): expected=PCs, actual=PCs, match=True
+  SF7c-e (SF7c-e_ancestry_PCs_Fig3c-e.R): expected=PCs, actual=ancestry, match=False
+  SF8a (SF8a_ancestry_labels_Fig1d.R): expected=ancestry, actual=ancestry, match=True
+  SF8b (SF8b_ancestry_labels_Fig3a.R): expected=ancestry, actual=ancestry, match=True
+  SF8c-e (SF8c-e_ancestry_labels_Fig3c-e.R): expected=ancestry, actual=PCs, match=False
+  Clock-like script L24-25 use mean(): (FC = mean(met[met$Status=='MSI',signature]) / / mean(met[met$Status=='MSS',signature]))
+  [MISSED] 2d_Volcano_ASR.R L57=do(tresult = safely(stats::lm)(value ~ ASR_CRC_both + age_diag + sex + tumorsite_group + purity, | L126=col_or = ifelse(OR>1, 'Enriched in higher incidence countries', (beta threshold bug)
+  [MISSED] SF6a_ethnicity_Fig1d.R: hardcoded_n97_705=True, filters_NA_before_plot=False
+  [MISSED] SF7a_ancestry_PCs_Fig1d.R: hardcoded_n97_705=True, filters_NA_before_plot=False
+  [MISSED] SF8a_ancestry_labels_Fig1d.R: hardcoded_n97_705=True, filters_NA_before_plot=False
+  [MISSED] SF6c-e_ethnicity_Fig3c-e.R: sets Missing->NA=True, filters_NA_ethnicity_before_dfplot=False
+
+=== 4. EXTERNAL SOURCES & PREPRINT CHECK ===
+  Preprint PMC11875255 (5.8): found=True
+  UC San Diego release (3.3 / after 70): found=True
+  Shiba et al. PMID 42576026 (44.8%): found=True
+  Hama Soor p.17 (2.5 / 4 / 3.3 / >70): found=True
+
+ALL INDEPENDENT CHECKS PASSED.

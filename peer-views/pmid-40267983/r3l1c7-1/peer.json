@@ -1,0 +1,254 @@
+{
+  "report": "reviews/pmid-40267983/r3l1c7-1",
+  "report_sha256": "675ab8a53e33b2395c77784bc8f5555b72bbfac574888fefe8d03b8702c4d215",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "decision": "confirm",
+  "summary": "Independent rebuild from the published Nature PDF, Supplementary Note/Figures (MOESM1), Reporting Summary (MOESM2), 57-sheet workbook (MOESM3), pinned Mutographs_CRC commit 2d9ba22 (54 scripts scanned statically), preprint PMC11875255, and external sources confirms the headline, every numerical check, all four code findings, and the overall claim-impact ratings of reviews/pmid-40267983/r3l1c7-1. Three minor paper/code omissions were identified in our blind audit, none of which alters the report's conclusions.",
+  "opinion": "The first review is rigorous, transparent, and well calibrated. The evidence firmly supports its core quantitative corrections: (1) ID18's '~4-fold' and SBS88's '~2.5-fold' early-onset descriptions match inverted adjusted odds ratios (3.966 and 2.501) rather than raw prevalence ratios (2.573 for 40/97 vs 113/705; 2.163 for 25/97 vs 84/705); (2) Fig. 3c places an above-median regression p-trend (0.012, modeling 396/802 > 114 with 6 ties) directly above presence bars (704/802), corroborated by ID2's finite Table 19 OR (1.718) despite 802/802 positivity; (3) SBS89's printed 5.8-fold figure cannot be rebuilt from 3/97 vs 6/705 (PR 3.634, crude OR 3.718, 1/OR_adj 3.857) and its nominal p-trend (0.0472) loses significance under within-type BH adjustment (0.0996); and (4) combined <40 vs >=70 prevalence reproduces 3.342 (14/27 vs 45/290), dropping to 3.147 under a strict >70 cutoff. The review fairly retains the age gradient, early clonal bias (65/89, 68/88), and 21/83 APC indel top assignments while noting that the authors hedge causality in the Discussion. What remains uncertain without controlled EGA data (EGAS00001003774) are the exact provenance of 5.8, how many 10-carrier hotspots were dropped by '> 10', whether published SF7c/SF8c panels were themselves swapped, and actual timing of childhood exposure.",
+  "opinion_check": "headline",
+  "bug_check": "Statically audited all six scripts in reviews/pmid-40267983/r3l1c7-1 (tables.py, ages.py, countries.py, timing.py, source_check.py, prepare.py) without executing third-party code, and independently re-implemented every calculation in verify_diaz_gay.py. Found zero implementation or math bugs in r3l1c7-1: Katz log-RR 95% CIs, saturated-logit linear contrast w=[-2,-1,0,1,2] matching R contr.poly(5), BH q-values across 3,912 rows in 22 tables (max abs err 3.55e-15), Mann-Whitney U continuity correction, +/-0.1 slope sensitivity bound, cross-panel integer site-split check (487 colon + 315 rectum = 802), and PDF vector tick calibrations all verified exactly. All four code findings in Mutographs_CRC (7 strict '> 10' hotspot filters, ID14 >0 vs >median in 3c-e, mean() vs median() in Stats_enrichment_clock-like_MSI.R, and SF7c-e/SF8c-e formula swap) reproduced verbatim.",
+  "missed": {
+    "check": "6.7",
+    "assessment": "Completed this assessment blinded before reading any other peer views, concerns, or the report webpage. Beyond r3l1c7-1's checks, I audited all 54 Mutographs_CRC scripts, Supplementary Figs. 6-10, all 57 workbook sheets, Fig. 5a, study_tools, and whether alternative explanations or reviewer bias could shift any flag or impact rating. I confirmed that Fig. 3e's hardcoded after_stat(p) facet cutoffs (0.148 and 0.0448) do map to the right facets against reconstructed unadjusted MWU p-values (0.1494 proximal, 1.03e-5 distal, 0.04486 rectum), and that r3l1c7-1's impact ratings are fair and unbiased (crediting Methods' >=70% disclosure and Discussion caveats). I found three minor paper/code errors missed by r3l1c7-1, all with impact unchanged: (1) SF6a/SF6c-e recode ethnicity=='Missing' to NA (86/979 cases overall, including 100% of Japan [28/28] and 47.3% of Canada [52/110] in SF10b) without filtering plotted bars/denominators (still 802), and SF6a/SF7a/SF8a hardcode n=97 and n=705 despite dropping missing ethnicity/ancestry rows in regressions; (2) 2d_Volcano_ASR.R line 126 colors linear-regression slopes using OR>1 instead of >0 (latent bug; Table 17 has no significant 0<beta<1); and (3) Fig. 5a caption states 48 driver genes vs 46 in text/Table 21/plot, alongside a 'TCFL2' typo for TCF7L2 on p. 236. Minor study_tools omissions (Cancer Gene Census, Signal, T2T-CHM13v2.0) do not alter 2.11. EGA-gated items remain uncheckable.",
+    "findings": [
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "6.7",
+        "locator": "Supplementary Figs. 6-8 and 10b (MOESM1 pp. 21-23, 25); SF6a_ethnicity_Fig1d.R lines 51-62; SF6c-e_ethnicity_Fig3c-e.R lines 57-91; SF7a/SF8a lines 51-56",
+        "concern": "In the ethnicity sensitivity analysis (Supplementary Fig. 6), missing ethnicity is recoded to NA (dropping 100% of Japan and 47.3% of Canada per Supplementary Fig. 10b), yet SF6c plots all 802 MSS cases in its bar denominators and SF6a/SF7a/SF8a print hardcoded n=97 and n=705 axis labels that exceed the regression sample sizes.",
+        "source_url": "https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/SF6c-e_ethnicity_Fig3c-e.R",
+        "evidence": "Supplementary Fig. 10b (MOESM1 p. 25) lists Missing self-reported ethnicity for 28/28 (100%) Japanese, 52/110 (47.3%) Canadian, 4/36 (11.1%) Colombian, 1/111 (0.9%) Iranian, and 1/83 (1.2%) Serbian cases (86/979 total). SF6c-e_ethnicity_Fig3c-e.R line 57 sets df$ethnicity[df$ethnicity=='Missing'] = NA without filtering !is.na(ethnicity) before building dfplot or computing >70% prevalence/medians, so SF6c displays 27+70+136+279+290=802 cases while glm/logistf/lm silently drop all NA-ethnicity rows. Likewise, SF6a_ethnicity_Fig1d.R, SF7a_ancestry_PCs_Fig1d.R, and SF8a_ancestry_labels_Fig1d.R hardcode '0-49 (n=97)' and '50+ (n=705)' before lm() drops missing ethnicity or the 2 missing Thailand ancestry cases (SF7c/SF8c show 27+69+136+279+289=800).",
+        "why_it_matters": "Readers inspecting Supplementary Figs. 6-8 are shown bar denominators or axis counts (n=802) that do not match the modeled subset (notably excluding all Japanese and nearly half of Canadian patients in SF6). Because SBS88 and ID18 remain significant across all sensitivity models, r3l1c7-1's core conclusions are unchanged, though this strengthens its 6.7 and 4.8 reporting audit.",
+        "how_to_check": "Inspect MOESM1 pp. 21-25 (Supplementary Figs. 6, 7, 8, and 10b) and scan SF6a_ethnicity_Fig1d.R, SF6c-e_ethnicity_Fig3c-e.R, SF7a_ancestry_PCs_Fig1d.R, and SF8a_ancestry_labels_Fig1d.R in commit 2d9ba22 (automated in verify_diaz_gay.py section 3)."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "2.11",
+        "locator": "Mutographs_CRC/2d_Volcano_ASR.R lines 57 and 126-128; Supplementary Table 17 (MOESM3)",
+        "concern": "2d_Volcano_ASR.R fits linear regressions (stats::lm) whose effect estimates are slopes centered at 0, yet line 126 assigns volcano-plot enrichment colors using ifelse(OR > 1, ...) instead of > 0.",
+        "source_url": "https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/2d_Volcano_ASR.R",
+        "evidence": "Line 57 runs safely(stats::lm)(value ~ ASR_CRC_both + age_diag + sex + tumorsite_group + purity, data=.), line 71 renames the slope estimate to OR, and line 145 draws geom_vline(xintercept = 0), but line 126 sets col_or = ifelse(OR>1, 'Enriched in higher incidence countries', 'Enriched in lower incidence countries'). In Supplementary Table 17, all four significant positive slopes exceed 1 (SBS1 8.36, SBS88 7.74, SBS_H 18.62, ID18 1.88) and the sole negative one is below 0 (CN_F -0.23), so published Fig. 2d was unaffected.",
+        "why_it_matters": "Any significant signature with a positive linear slope in (0, 1) (common for low-count DBS, ID, CN, or SV signatures) would be miscolored and mislabeled as enriched in lower-incidence countries if this script is reused or rerun on updated inputs. Published Fig. 2d colors are unaffected, leaving r3l1c7-1's verdict unchanged.",
+        "how_to_check": "Inspect lines 57, 71, 126-128, and 145 of 2d_Volcano_ASR.R in commit 2d9ba22 and verify all q<0.05 beta values in Supplementary Table 17 of MOESM3_ESM.xlsx (automated in verify_diaz_gay.py sections 1 and 3)."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "7.4",
+        "locator": "Nature 643, p. 236 (main text), Fig. 5a caption (PDF p. 9), and Supplementary Table 21 (MOESM3)",
+        "concern": "The Fig. 5a caption states '48 detected driver genes' even though the main text, Supplementary Table 21, and Fig. 5a itself contain 46 driver genes; p. 236 also misspells TCF7L2 as 'TCFL2'.",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/PMC12221974.1.pdf",
+        "evidence": "Main text p. 236 states '46 genes under positive selection were identified' (43 known CRC + 2 other cancer types + 1 novel) and lists 'TCFL2' among the 8 genes mutated in >10% of cancers. Supplementary Table 21 has exactly 46 rows (correctly naming TCF7L2), and all 46 gene labels appear in Fig. 5a, yet the Fig. 5a caption on PDF p. 9 reads 'Prevalence of driver mutations affecting the 48 detected driver genes.'",
+        "why_it_matters": "These are minor editorial inconsistencies in the driver-gene section that do not change any statistical result or driver-attribution fraction (such as 21/83 APC indels), leaving r3l1c7-1's conclusions unchanged.",
+        "how_to_check": "Compare the Fig. 5a caption and x-axis labels on PDF p. 9 and prose on p. 236 of PMC12221974.1.pdf against the 46 gene rows of Supplementary Table 21 in MOESM3_ESM.xlsx (automated in verify_diaz_gay.py sections 1 and 2)."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. ID18 is 40/97 vs 113/705 (raw PR 2.573, 1/Table19 OR 3.966); ID14 bars count 704/802 (>0) while 3c-e tests >median (396/802, med 114, 6 ties); SBS89 is 3/97 vs 6/705 (PR 3.634, 1/OR 3.857, not 5.8); combined <40 vs >=70 is 14/27 vs 45/290 (PR 3.342; strict >70 is 3.147)."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed. Cross-sectional tumor series with no assigned or pre-diagnostic bacterial exposure; testing a causal contribution to rising incidence requires prospective birth-cohort exposure and population-at-risk follow-up."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed. Table 27 shows 981 included vs 996 excluded cases (1,977 total) with no unaffected population denominator, limiting population-wide generalization without selection/standardization analysis."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed. ID18 counts are 40/97 (41.24%) vs 113/705 (16.03%), giving raw PR 2.5728 (Katz 95% CI 1.92-3.44), crude OR 3.6764, and inverted Table 19 adjusted OR 1/0.252117 = 3.9664; labeling ~4 as an odds ratio rather than prevalence ratio is warranted."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed. Fig. 4a measures relative early-vs-late clonal enrichment in tumors, not calendar age at bacterial exposure, and Fig. 5f reports 21/83 top-probability APC indel assignments rather than proven initiation."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed. Verified UC San Diego 23 Apr 2025 release carries the 'under 40 ... after the age of 70' wording for 3.3-fold, whereas 3.342 uses >=70 (45/290) and strictly >70 gives 3.147 (43/261)."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed. Fig. 4b-c shows concurrent pks+ reads in 21/169 (12.4%) genomic-positive vs 82/631 (13.0%) genomic-negative tumors (Fisher P = 0.898), leaving transient childhood carriage vs inflammation or differential detection unresolved."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed. Public Mutographs_CRC scripts read restricted local metadata and preclassified pks files (e.g., 0_Create_df.R, 4b-d_Microb_Analysis.R L14); raw data and patient metadata are controlled under EGA EGAS00001003774."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed. Software versions in Reporting Summary pp. 1-2 match r3l1c7-1's inventory (with minor uncredited references like Cancer Gene Census, Signal, T2T-CHM13v2.0); no lockfile or panel-to-script run manifest exists, and 2d_Volcano_ASR.R L126 also has a latent OR>1 bug on a linear slope."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed. Tables 1 and 26 show 981 cases pooled across 11 countries, 17 collaborators, multiple subsites, and mixed retrospective/prospective periods without shared sampling frames."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed. Fig. 4c vector counts sum to 549+82+148+21 = 800 vs 802 MSS cases in Fig. 3d; subtracting age multisets locates both omissions in genomic-negative ages 71 and 85."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed. Table 27 shows included vs excluded median age 66 vs 64 and unknown tumor stage 224/981 (22.8%) vs 431/996 (43.3%), warranting selection assessment before population extrapolation."
+    },
+    {
+      "id": "5.3",
+      "result": "Confirmed. Diagnostic tumor signatures are a proxy for prior mutagenesis among cases, not a direct measurement of historical exposure or cancer risk in a population at risk."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed. Fig. 4 and EDF9 captions define pks+ as >=50% coverage of the pks island, whereas Methods p. 15 defines it as >=1 read in >=8 of 19 clbA-clbS genes (42.1% by gene count), and 4b-d_Microb_Analysis.R consumes preclassified pks_status."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed. Main text p. 236 states 'at least 10 cases', whereas all 7 deposited hotspot scripts filter colSums(d_rec_mss[,-1]) > threshold_rec_muts with threshold_rec_muts = 10; Tables 23 and 50 both start at 11 with 0 rows at 10."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed. Fold statements omit confidence intervals; independent Katz 95% CIs are 2.13-5.25 for combined <40 vs >=70 (3.342) and 1.92-3.44 for ID18 <50 vs >=50 (2.573)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed. Rebuilt all 3,912 BH q-values across 22 tables (max abs error 3.55e-15). Table 20 has 57 nominal p-trends: 20 < 0.05 nominal, 12 BH by variant type, 8 BH pooled; SBS89 moves from 0.04719 to 0.09962 (by type) or 0.1378 (pooled)."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed. Reconstructed Fig. 3e unadjusted mean age gaps are -3.774 yr (proximal, n=17/172), -8.790 yr (distal, n=61/237), and -3.569 yr (rectum, n=91/224); separate subsite regressions do not test an age-by-site interaction."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed. Static audit verifies SF7c-e_ancestry_PCs_Fig3c-e.R uses ancestry (group) while SF8c-e_ancestry_labels_Fig3c-e.R uses PC1..PC5 (SF7a-b and SF8a-b match their filenames); MOESM1 pp. 22-23 print ID14 p-trend 0.046 (SF7c) and 0.096 (SF8c). Also noted SF6 missing-ethnicity denominator mismatch."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed. Table 12 gives 704/802 (87.78%) positive for ID14 (median 114.0, 396 strictly above, 6 ties at 114); 3c-e_Signature_Trends_age_group.R plots >0 bars (704) directly beneath the >median regression p-trend (0.012)."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed. SBS88 is 25/97 vs 84/705 (raw PR 2.1631, 1/Table19 OR 2.5009) and ID18 is 40/97 vs 113/705 (raw PR 2.5728, 1/Table19 OR 3.9664); text conflates adjusted odds ratios with prevalence ratios."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed. SBS89 counts in Fig. 3c are 1, 2, 2, 2, 2 (sum 9 matching Table 11), yielding 3/97 vs 6/705: raw PR 3.6340, crude OR 3.7181, inverted adjusted OR 3.8571 (T19 p=0.0783, q=0.1284); none reproduces 5.8 (which also appears in preprint PMC11875255)."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed. SBS89 absolute rates are 3/97 (3.09%) vs 6/705 (0.85%), an absolute difference of 2.24 percentage points (Katz 95% CI on PR 0.92-14.30); hypothetical 4/97 vs 5/705 would give 5.814, but printed counts are 3 vs 6."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed. 0_Create_df.R lines 48-75 code >69 as '70+' and >49 as '50+'. Fig. 3d vectors identify 29 patients aged 70 (2 positive) and 13 aged 50 (4 positive); <40 vs >=70 gives 3.3416 while strictly >70 gives 3.1473, and Fig. 3a caption says 'more than 50'."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed. Table 12 & Table 38 give MSI/MSS ID2 median ratio 94,829/346.5 = 273.6768 (matching Supplementary Note p. 6 '273.7', MWU P = 9.8655e-86), whereas Stats_enrichment_clock-like_MSI.R L24-25 divide means, yielding 230.9856."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed. 5e-f_Drivers_Signature_Probabilities.R L124 and L223 assign each mutation via probcols[which.max(value)] without confidence thresholds or runner-up margins, so 'attributable/caused by' overstates argmax assignment."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed. Although Discussion notes causal work is needed, linking cross-sectional case patterns to childhood exposure driving rising EOCRC incidence remains an untested hypothesis."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed. SBS89 has only 9 MSS positives (3 early, 6 late) and nominal p-trend 0.04719 across 57 unadjusted Table 20 tests (q = 0.0996 within type, 0.1378 pooled), providing weak evidence for a stable fold magnitude."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed. Rebuilt Fig. 2e-f 11-country regressions: CRC SBS88 (p=0.00582, LOO 11/11) and ID18 (p=0.00108, LOO 11/11); Colon SBS88 (p=0.662, 0/11) and ID18 (p=0.421, 0/11); Rectum SBS88 (p=0.0918, 2/11) and ID18 (p=0.00882, 11/11). Table 18 shows ID18 significant only in Rectum (q=0.00801)."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed. Models adjust for age, sex, country, subsite, and purity, leaving unmeasured birth-cohort, dietary, antibiotic, inflammatory, and assay-sensitivity confounders unaddressed."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed. Table 26 shows multiple collaborating centers and recruitment periods within countries (e.g., 3 centers in Brazil, Canada, Thailand; 2 in Iran, Poland) without within-center or period adjustment."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed. Cross-sectional tumor microbiome sequencing at diagnosis cannot separate prior transient carriage, tumor-induced microbiome loss, or late colonization."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed. Strict pathology (>=50% viable tumor), coverage (>=30x tumor, >=15x normal), MoM evenness (0.92-1.09), and contamination (<3%) filters excluded 996/1,977 enrolled patients (Table 27), creating potential selection effects."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed. Signature detection sensitivity depends on total mutation burden, clonal fraction, and purity; matched-depth/purity low-activity comparisons across age groups are not supplied."
+    },
+    {
+      "id": "8.11",
+      "result": "Confirmed. 2d_Volcano_ASR.R and 2e-f_EDF6a-b_ASR.R fit individual-level OLS (n=802) on country-level GLOBOCAN ASR values taking only 11 distinct values without country clustering or random effects."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed. Extracted 4,889 dots from Fig. 4a: SBS88 has 65/89 < 1 (median 0.9306, sign P = 1.61e-5) and ID18 has 68/88 < 1 (median 0.9174, sign P = 2.77e-7). Early clonal skew holds in those 89/109 and 88/153 subsets but does not date calendar age at exposure."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed. Fig. 4c vector reconstruction confirms 0/14 genomic-positive patients under 40 are pks+ (and only 1/27 overall under 40); overall pks+ is 21/169 vs 82/631 (Fisher P = 0.898)."
+    },
+    {
+      "id": "8.19",
+      "result": "Confirmed. Case-only age-at-diagnosis contrasts cannot separate a true birth-cohort rise in exposure from differential ascertainment or faster progression without prospective cohort follow-up."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed. Table 28 shows 131 ddPCR-validated MSI cases (130 MSI, 1 MSS; 18 no DNA, 4 Japan), validating MSI calls only; no batch negative controls or read-depth sensitivity metrics are released for pks microbiome calls."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed. In Table 54 (14 MSI non-Lynch hotspots), BRAF_c.1799T>A has q = 0.041867; adding 3 hypothetical excluded 10-carrier sites with P=1 raises q to 0.050838, while adding 1 site with P=0.001 lowers q to 0.022429."
+    },
+    {
+      "id": "9.27",
+      "result": "Confirmed. Reporting Summary p. 3 notes multi-site analytical replication (UCSD, Sanger, IARC) on the same 981-case cohort; independent external cohorts with locked definitions are needed to verify exact fold magnitudes."
+    },
+    {
+      "id": "9.28",
+      "result": "Confirmed. 169/802 (21.1%) is prevalence among selected MSS CRC cases, not absolute cancer risk in an exposed population."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed. Exactly 7 MSS signatures exceed 70% prevalence (SBS1, SBS5, SBS18, ID1, ID2, ID14, CN2), 5 of which are among the 11 significant Table 19 rows (SBS1, SBS5, ID1, ID2, ID14); ID2 is present in 802/802 tumors yet has Table 19 OR = 1.7178 (p=0.0251, q=0.0439), proving median-split modeling (401 > 346.5)."
+    },
+    {
+      "id": "10.6",
+      "result": "Confirmed. UC San Diego 23 Apr 2025 release quotes 3.3-fold for '<40 ... after the age of 70' and frames childhood bacterial exposure as potentially triggering an EOCRC epidemic without specifying the inclusive >=70 cutoff or case-only MSS denominator."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed. Hama Soor et al. (2026) p. 17 verbatim repeats 'SBS88 was approximately 2.5-fold and ID18 approximately 4-fold more common in early-onset than late-onset cases, with the combined 3.3-fold enrichment calculated for those <40 vs. those >70 years of age (8)', propagating both the OR-as-frequency wording and the strict >70 phrasing."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed. Combined SBS88 or ID18 positivity is 14/27 (51.85%) under 40 vs 45/290 (15.52%) at >=70, an unrounded absolute difference of 36.33 percentage points (PR 3.3416, Fisher P = 4.20e-5)."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed. Under 40 vs >=70 unadjusted prevalence ratios are 3.3333 (SBS88: 9/27 vs 29/290), 3.5802 (ID18: 13/27 vs 39/290), 3.3416 (either: 14/27 vs 45/290), and 3.7359 (both: 8/27 vs 23/290); direction holds across all four definitions."
+    },
+    {
+      "id": "8.16",
+      "result": "Confirmed. Visual inspection of Supplementary Figs. 7c and 8c (MOESM1 pp. 22-23) confirms SBS88 p-trend = 7.9e-5 and 1.9e-4, and ID18 p-trend = 1.2e-7 and 2.0e-6; both colibactin age trends remain strongly significant regardless of which ancestry script corresponds to which figure."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed. Fig. 5e-f attribution counts reproduce 21/83 (25.30%) of APC driver indels, 35/226 (15.49%) of all APC driver calls, and 62/743 (8.34%) of all displayed driver calls in colibactin-positive MSS cancers. Also noted Fig. 5a caption says 48 vs 46 driver genes."
+    }
+  ]
+}
